@@ -14,12 +14,18 @@ export type Project = {
   preview?: ProjectPreview;
 };
 
-export type ExperienceItem = {
-  period: string;
-  title: string;
-  context: string;
-  summary: string;
+export type JobProject = {
+  name: string;
+  description: string;
   stack: string[];
+};
+
+export type Job = {
+  period: string;
+  role: string;
+  company: string;
+  summary: string;
+  projects?: JobProject[];
 };
 
 export const profile = {
@@ -33,7 +39,7 @@ export const profile = {
     src: "/manoel.png",
     alt: "Retrato de Manoel Osmi sorrindo, de blusa preta, em fundo laranja",
   },
-  location: "Brasil",
+  location: "São Paulo, SP",
   footerRole: "Desenvolvedor Full Stack",
   copyrightYear: 2026,
 };
@@ -60,13 +66,15 @@ export const about = {
     "SQL Server",
     "MongoDB",
     "Azure",
-    "Three.js",
+    "Docker",
+    "OpenTelemetry",
   ],
-  lead: "Sou desenvolvedor full stack na BNP Soluções. Construo portais públicos e ferramentas internas, e nas horas vagas faço mapas 3D e jogos que rodam no navegador.",
+  lead: "Sou desenvolvedor full stack na BNP Soluções em TI. Construo sistemas web para o setor público, e nas horas vagas faço mapas 3D e jogos que rodam no navegador.",
   paragraphs: [
-    "No trabalho, atuo de ponta a ponta: APIs em .NET com FastEndpoints e Entity Framework, front-ends em Next.js e React, dados em SQL Server e MongoDB, tudo rodando na Azure.",
+    "No trabalho, atuo de ponta a ponta: APIs em .NET 8 com FastEndpoints, front-ends em Next.js, React e Ant Design, dados em SQL Server e MongoDB, deploy por CI/CD no Azure DevOps e observabilidade com OpenTelemetry.",
     "Fora dele, uso projetos pessoais para explorar o que o dia a dia não pede. Renderizei os 5.571 municípios do Brasil em 3D com Three.js, montei um cubo mágico em Unity WebGL com backend .NET e estou construindo meu próprio assistente financeiro.",
     "Também uso agentes de IA no desenvolvimento, com o trabalho dividido em funções claras, escopo fechado por tarefa e revisão antes de cada entrega.",
+    "Sou formado em Engenharia da Computação pela FMU, depois de oito semestres de Engenharia Aeronáutica na Unesp. Antes do código, trabalhei com importação e tive meu próprio e-commerce, o que me deu visão de negócio e contato direto com usuários e fornecedores.",
   ],
 };
 
@@ -82,8 +90,8 @@ export const projects: {
     name: "Brasil em Relevo",
     category: "Visualização de dados em 3D",
     description:
-      "Os 27 estados e 5.571 municípios do Brasil em relevo 3D, com altura proporcional a indicadores do IBGE e drill-down por estado. A visão nacional carrega com menos de 150 KB e a malha inteira sai em um único draw call.",
-    stack: ["JavaScript", "Three.js", "WebGL", "Dados do IBGE"],
+      "Os 5.571 municípios do Brasil em relevo 3D, com altura proporcional a indicadores do IBGE e a resultados eleitorais do TSE. Navegação por estado, visão nacional com menos de 150 KB e testes E2E e de acessibilidade com axe-core.",
+    stack: ["JavaScript", "Three.js", "Playwright", "Dados do IBGE e do TSE"],
     liveUrl: "https://junirojr.github.io/brasil-em-relevo/",
     codeUrl: "https://github.com/junirojr/brasil-em-relevo",
     preview: {
@@ -132,54 +140,56 @@ export const projects: {
   closingNote: "Mais projetos em breve.",
 };
 
-export const experience: {
-  title: string;
-  summary: string;
-  items: ExperienceItem[];
-} = {
+export const experience: { title: string; summary: string; jobs: Job[] } = {
   title: "Experiência",
   summary:
-    "Projetos em que trabalho na BNP Soluções, de portais públicos a ferramentas internas do time.",
-  items: [
+    "Desenvolvedor de software desde maio de 2026. Antes do código, importação e e-commerce.",
+  jobs: [
     {
-      period: "Nov 2026 — Presente",
-      title: "Agenda Viva",
-      context: "BNP Soluções",
+      period: "Mai 2026 — Atual",
+      role: "Desenvolvedor de Software Júnior",
+      company: "BNP Soluções em TI",
       summary:
-        "Plataforma de agenda cultural com portal público, painel administrativo, clube de benefícios, funções serverless e infraestrutura como código. Atuo no backend e nos dois front-ends.",
-      stack: [".NET 8", "FastEndpoints", "SQL Server", "Next.js", "Azure"],
+        "Atuo do backend ao frontend em quatro produtos web, com pull requests revisados, pipelines de CI/CD no Azure DevOps, Docker e testes com Jest, Vitest e Playwright.",
+      projects: [
+        {
+          name: "Agenda cultural pública",
+          description:
+            "Site público, painel administrativo e clube de benefícios. Implementei inscrição e edição de formulários com protocolo sequencial anual, permissões por perfil, exportação para planilhas e a vitrine de artistas com mapa 3D, filtros e rolagem infinita.",
+          stack: [".NET 8", "FastEndpoints", "Next.js", "React", "Ant Design", "Three.js"],
+        },
+        {
+          name: "Portal da Transparência",
+          description:
+            "Páginas guiadas por CMS e blocos do editor visual Puck no portal de um órgão público, incluindo a atualização de segurança do Next.js.",
+          stack: ["Next.js", "React", "Puck", ".NET"],
+        },
+        {
+          name: "Plataforma interna de conhecimento",
+          description: "Busca facetada e telemetria de ranking.",
+          stack: [".NET 8", "MongoDB", "Azure Blob Storage"],
+        },
+        {
+          name: "Observabilidade",
+          description:
+            "Traces, logs e métricas com OpenTelemetry em APIs .NET e em um bot que integra Azure DevOps, GitHub e Discord.",
+          stack: ["OpenTelemetry", ".NET", "Node.js", "TypeScript"],
+        },
+      ],
     },
     {
-      period: "Jul 2026 — Nov 2026",
-      title: "Portal da Transparência",
-      context: "BNP Soluções",
+      period: "Out 2023 — Fev 2026",
+      role: "Auxiliar de Importação",
+      company: "Trimaf Triângulo Materiais Gráficos",
       summary:
-        "Portal público montado por blocos de CMS, com page builder no painel administrativo. Entreguei agenda, banner de convocações, consulta de processos, busca no CMS e anexo de atas.",
-      stack: [".NET 9", "FastEndpoints", "EF Core", "SQL Server", "Next.js"],
+        "Comecei como estagiário e fui efetivado em outubro de 2024. Analisei dados comerciais e de estoque para decisões de compra, automatizei com Python a extração de relatórios do ERP Uniplus e conduzi cotações direto com fornecedores.",
     },
     {
-      period: "Ago 2026 — Set 2026",
-      title: "Screen Share",
-      context: "BNP Soluções",
+      period: "Nov 2022 — Out 2023",
+      role: "Empreendedor de e-commerce",
+      company: "Caminho das Compras, negócio próprio",
       summary:
-        "Compartilhamento de tela por link, com criptografia ponta a ponta, sem instalar nada.",
-      stack: ["TypeScript", "React", "Fastify", "LiveKit"],
-    },
-    {
-      period: "Ago 2026 — Set 2026",
-      title: "DevID",
-      context: "BNP Soluções",
-      summary:
-        "Bot de Discord que integra o servidor do time ao Azure DevOps e ao GitHub: sincroniza work items, pull requests, builds e releases, automatiza a daily e expõe ferramentas de IA via MCP.",
-      stack: ["TypeScript", "discord.js", "Koa", "MongoDB", "Azure OpenAI"],
-    },
-    {
-      period: "Jun 2026 — Set 2026",
-      title: "SPOT",
-      context: "BNP Soluções",
-      summary:
-        "Plataforma interna de conhecimento da empresa, com workspaces e documentos curados como fonte única de verdade.",
-      stack: [".NET 8", "FastEndpoints", "MongoDB", "Next.js"],
+        "Geri uma loja online de produtos para casa, do catálogo à logística, com campanhas no Google Ads e no Facebook Ads ajustadas por métricas de desempenho.",
     },
   ],
 };

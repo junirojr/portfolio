@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { Project, ProjectPreview } from "@/content/portfolio";
+import { withBasePath } from "@/lib/site";
 
 export function ProjectCategory({ children }: { children: string }) {
   return (
@@ -50,7 +51,7 @@ export function ProjectPreviewFrame({ preview }: { preview: ProjectPreview }) {
     return (
       <div className="relative aspect-[21/9] w-full overflow-hidden bg-canvas">
         <Image
-          src={preview.src}
+          src={withBasePath(preview.src)}
           alt={preview.alt}
           fill
           sizes="(min-width: 1440px) 1312px, 100vw"

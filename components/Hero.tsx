@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { profile } from "@/content/portfolio";
+import { withBasePath } from "@/lib/site";
 
 export function Hero() {
   return (
@@ -40,7 +41,7 @@ export function Hero() {
         </div>
         <div className="relative h-[620px] w-full overflow-hidden bg-surface lg:col-span-5 lg:h-auto">
           <Image
-            src={profile.portrait.src}
+            src={withBasePath(profile.portrait.src)}
             alt={profile.portrait.alt}
             fill
             priority

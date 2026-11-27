@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { contact } from "@/content/portfolio";
+import { withBasePath } from "@/lib/site";
 
 // Checked at build time: the download button only renders once the PDF is in /public.
 const isResumeAvailable = existsSync(
@@ -40,7 +41,7 @@ export function Contact() {
           </ul>
           {isResumeAvailable && (
             <a
-              href={contact.resume.href}
+              href={withBasePath(contact.resume.href)}
               download={contact.resume.fileName}
               className="bg-accent px-6 py-3 text-sm font-semibold text-canvas transition-colors hover:bg-accent-hover"
             >
